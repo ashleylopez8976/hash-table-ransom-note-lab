@@ -10,4 +10,15 @@ def can_construct(ransomNote: str, magazine: str) -> bool:
     Returns:
         bool: True if ransomNote can be constructed, False otherwise.
     """
-    pass  # TODO: Implement this function
+        # Count how many copies of each character are available.
+    letter_counts = {}
+    for letter in magazine:
+        letter_counts[letter] = letter_counts.get(letter, 0) + 1
+
+    # Use one copy of each character needed by the note.
+    for letter in ransomNote:
+        if letter_counts.get(letter, 0) == 0:
+            return False
+        letter_counts[letter] -= 1
+
+    return True
